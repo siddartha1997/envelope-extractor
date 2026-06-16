@@ -1,0 +1,6 @@
+{
+  "name": "Envelope Extractor",
+  "description": "Local prototype for fast live camera capture and envelope recipient details extraction using the Gemini API.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
