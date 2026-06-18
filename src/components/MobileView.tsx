@@ -79,16 +79,14 @@ export default function MobileView({ initialRoomId = "" }: MobileViewProps) {
       
       const stream = await navigator.mediaDevices.getUserMedia(constraints);
       streamRef.current = stream;
-
-      setCameraActive(true);
-      addLog("Local video tracks successfully active.");
       
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
         videoRef.current.play().catch(e => addLog("Play interrupted: " + e.message));
       }
       
-      
+      setCameraActive(true);
+      addLog("Local video tracks successfully active.");
       
       // If WebRTC is set up, add tracks
       if (peerConnRef.current && stream) {
@@ -344,18 +342,6 @@ export default function MobileView({ initialRoomId = "" }: MobileViewProps) {
       }
     };
   }, []);
-
-  // Re-attach the live MediaStream whenever the <video> element (re)mounts.
-  // The element is conditionally rendered on cameraActive, so the ref is null
-  // at the moment getUserMedia resolves. This effect closes that timing gap.
-  useEffect(() => {
-    if (cameraActive && videoRef.current && streamRef.current) {
-      if (videoRef.current.srcObject !== streamRef.current) {
-        videoRef.current.srcObject = streamRef.current;
-        videoRef.current.play().catch(e => addLog("Play interrupted: " + e.message));
-      }
-    }
-  }, [cameraActive]);
 
   // Handle active camera device change
   const handleDeviceChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
